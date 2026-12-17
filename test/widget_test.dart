@@ -263,7 +263,14 @@ void main() {
       'Poupança Familiar',
     );
     expect(savingsButton, findsOneWidget);
-    expect(tester.getSize(find.byType(BuckMeMascot)).height, greaterThan(204));
+    final mascotStage = find.byType(BuckMeMascot);
+    final starterImage = find.descendant(
+      of: mascotStage,
+      matching: find.byType(Image),
+    );
+    expect(tester.getSize(mascotStage).height, greaterThan(204));
+    expect(tester.getSize(starterImage).height, 112);
+    expect(tester.getCenter(starterImage), tester.getCenter(mascotStage));
     expect(find.text('Vantagens').hitTestable(), findsOneWidget);
     expect(find.text('BuckPix').hitTestable(), findsNothing);
     expect(

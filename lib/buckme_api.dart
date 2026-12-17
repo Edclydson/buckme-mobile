@@ -31,6 +31,7 @@ class BuckMeApi {
 
   final Uri base;
   static const _timeout = Duration(seconds: 8);
+  static const _signInResponseTimeout = Duration(seconds: 75);
   static final _rng = Random.secure();
 
   static Uri _parseAddress(String address) {
@@ -67,6 +68,7 @@ class BuckMeApi {
       'POST',
       '/api/auth/login',
       body: {'identifier': identifier, 'password': password},
+      responseTimeout: _signInResponseTimeout,
     );
     return response['token'] as String;
   }
@@ -219,6 +221,7 @@ class BuckMeApi {
     String? token,
     Map<String, String>? query,
     bool idempotent = false,
+    Duration responseTimeout = _timeout,
   }) async {
     final decoded = await _requestRaw(
       method,
@@ -227,6 +230,7 @@ class BuckMeApi {
       token: token,
       query: query,
       idempotent: idempotent,
+      responseTimeout: responseTimeout,
     );
     return decoded as Json;
   }
@@ -238,6 +242,7 @@ class BuckMeApi {
     String? token,
     Map<String, String>? query,
     bool idempotent = false,
+    Duration responseTimeout = _timeout,
   }) async {
     final client = HttpClient()..connectionTimeout = _timeout;
     try {
@@ -257,7 +262,7 @@ class BuckMeApi {
         request.headers.contentType = ContentType.json;
         request.write(jsonEncode(body));
       }
-      final response = await request.close().timeout(_timeout);
+      final response = await request.close().timeout(responseTimeout);
       final text = await utf8.decoder.bind(response).join().timeout(_timeout);
       if (response.statusCode < 200 || response.statusCode >= 300) {
         String? code;
@@ -284,7 +289,9 @@ class BuckMeApi {
 
 String connectionMessage(Object error) => switch (error) {
   ApiException() => error.message,
-  SocketException() || TimeoutException() =>
-    'Sem conexão com o BuckMe. Confira o Wi-Fi e o endereço da API.',
+  TimeoutException() =>
+    'O BuckMe demorou para responder. Tente novamente em instantes.',
+  SocketException() =>
+    'Sem conexão com o BuckMe. Confira sua conexão com a internet.',
   _ => 'O BuckMe não conseguiu carregar os dados. Tente novamente.',
 };

@@ -167,6 +167,7 @@ class _BuckMeMascotState extends State<BuckMeMascot>
 
                 Widget art = Image.asset(
                   'assets/mascots/$path',
+                  height: starter ? 112 : null,
                   fit: BoxFit.contain,
                   alignment: starter
                       ? Alignment.center
@@ -186,13 +187,15 @@ class _BuckMeMascotState extends State<BuckMeMascot>
                       : 1.0 + (_started ? .02 * idleWave : 0.0);
                   return Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: Transform.translate(
-                      offset: Offset(0, shift),
-                      child: Transform.scale(
-                        scaleX: squash,
-                        scaleY: 1 + (1 - squash) * .95,
-                        alignment: Alignment.bottomCenter,
-                        child: art,
+                    child: Center(
+                      child: Transform.translate(
+                        offset: Offset(0, shift),
+                        child: Transform.scale(
+                          scaleX: squash,
+                          scaleY: 1 + (1 - squash) * .95,
+                          alignment: Alignment.bottomCenter,
+                          child: art,
+                        ),
                       ),
                     ),
                   );
