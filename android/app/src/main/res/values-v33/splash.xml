@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BuckMeLaunch" parent="@style/BuckMeSystemSplash">
+        <item name="android:windowSplashScreenBehavior">icon_preferred</item>
+    </style>
+    <style name="BuckMeLaunchPremium" parent="@style/BuckMeSystemSplashPremium">
+        <item name="android:windowSplashScreenBehavior">icon_preferred</item>
+    </style>
+</resources>

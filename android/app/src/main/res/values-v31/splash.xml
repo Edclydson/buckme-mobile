@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BuckMeSystemSplash" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">#7135E5</item>
+        <item name="android:windowSplashScreenBackground">#7135E5</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/buckme_startup_mark</item>
+        <item name="android:statusBarColor">#7135E5</item>
+        <item name="android:navigationBarColor">#7135E5</item>
+    </style>
+    <style name="BuckMeLaunch" parent="@style/BuckMeSystemSplash" />
+    <style name="BuckMeSystemSplashPremium" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">#140C24</item>
+        <item name="android:windowSplashScreenBackground">#140C24</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/buckme_startup_mark</item>
+        <item name="android:statusBarColor">#140C24</item>
+        <item name="android:navigationBarColor">#140C24</item>
+    </style>
+    <style name="BuckMeLaunchPremium" parent="@style/BuckMeSystemSplashPremium" />
+</resources>

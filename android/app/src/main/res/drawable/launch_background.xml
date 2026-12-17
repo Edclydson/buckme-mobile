@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/transparent" />
+    <item>
+        <shape>
+            <solid android:color="#7135E5" />
+        </shape>
+    </item>
+    <item android:width="232dp" android:height="232dp"
+        android:gravity="center"
+        android:drawable="@drawable/buckme_startup_mark" />
+</layer-list>
