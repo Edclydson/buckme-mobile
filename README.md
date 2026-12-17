@@ -10,7 +10,7 @@ Com o computador e o celular no mesmo Wi-Fi, a partir da raiz do projeto:
 BUCKME_LAN_IP=192.168.1.70 docker compose -f docker-compose.yml -f compose.mobile.yml up -d backend
 ```
 
-Substitua `192.168.1.70` pelo IP local do computador. Para confirmar a conexão pelo navegador do celular, abra `http://192.168.1.70:8089/api/health`. O endereço da API pode ser editado pelo ícone de rede no cabeçalho do login. O PostgreSQL é acessado apenas pelo backend.
+Substitua `192.168.1.70` pelo IP local do computador. Para confirmar a conexão pelo navegador do celular, abra `http://192.168.1.70:8089/api/health`. Configure o endereço da API no build com `BUCKME_API_URL`. O PostgreSQL é acessado apenas pelo backend.
 
 O APK de depuração aceita HTTP para IPs privados, destinado a testes com as contas de demonstração no Wi-Fi doméstico. Para acesso fora da rede ou uso com dados reais, use HTTPS. O app padrão sem a configuração móvel do Compose continua com a API vinculada apenas a localhost.
 
@@ -26,7 +26,7 @@ flutter test
 flutter build apk --debug --dart-define=BUCKME_API_URL=http://192.168.1.70:8089
 ```
 
-O APK fica em `build/app/outputs/flutter-apk/app-debug.apk`. Transfira o arquivo ao Android e abra-o para instalar. Se preferir USB com a depuração autorizada, execute `adb install -r build/app/outputs/flutter-apk/app-debug.apk`. Use a URL mostrada na tela ou ajuste-a se o IP do computador mudar.
+O APK fica em `build/app/outputs/flutter-apk/app-debug.apk`. Transfira o arquivo ao Android e abra-o para instalar. Se preferir USB com a depuração autorizada, execute `adb install -r build/app/outputs/flutter-apk/app-debug.apk`. Se o IP do computador mudar, gere outro APK de depuração com o novo endereço.
 
 ## Distribuir pelo GitHub Releases
 

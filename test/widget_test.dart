@@ -88,7 +88,8 @@ void main() {
     );
 
     expect(find.bySemanticsLabel('BuckMe'), findsOneWidget);
-    expect(find.byTooltip('Endereço da API'), findsOneWidget);
+    expect(find.byTooltip('Endereço da API'), findsNothing);
+    expect(find.byType(TextFormField), findsNWidgets(2));
     expect(find.text('E-mail ou BuckTag'), findsOneWidget);
     expect(find.text('Entrar'), findsOneWidget);
   });

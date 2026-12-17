@@ -44,12 +44,10 @@ class _SessionScreen extends StatefulWidget {
 
 class _SessionScreenState extends State<_SessionScreen> {
   final _form = GlobalKey<FormState>();
-  final _server = TextEditingController(
-    text: const String.fromEnvironment('BUCKME_API_URL'),
-  );
   final _identifier = TextEditingController();
   final _password = TextEditingController();
   final _sessions = BuckMeSessionStore();
+  String _serverAddress = const String.fromEnvironment('BUCKME_API_URL');
   BuckMeApi? _api;
   String? _token;
   String? _error;
@@ -68,7 +66,7 @@ class _SessionScreenState extends State<_SessionScreen> {
     if (saved != null) {
       try {
         _api = widget.createApi(saved.address);
-        _server.text = saved.address;
+        _serverAddress = saved.address;
         _token = saved.token;
       } on FormatException {
         await _sessions.clear();
@@ -79,7 +77,6 @@ class _SessionScreenState extends State<_SessionScreen> {
 
   @override
   void dispose() {
-    _server.dispose();
     _identifier.dispose();
     _password.dispose();
     super.dispose();
@@ -97,7 +94,7 @@ class _SessionScreenState extends State<_SessionScreen> {
       _error = null;
     });
     try {
-      final api = widget.createApi(_server.text);
+      final api = widget.createApi(_serverAddress);
       final token = await api.signIn(_identifier.text.trim(), _password.text);
       if (!mounted) return;
       await _sessions.save(address: api.base.toString(), token: token);
@@ -168,13 +165,6 @@ class _SessionScreenState extends State<_SessionScreen> {
           systemOverlayStyle: SystemUiOverlayStyle.light,
           title: const BuckMeGlyph(color: Colors.white),
           toolbarHeight: 48,
-          actions: [
-            IconButton(
-              onPressed: _editServer,
-              tooltip: 'Endereço da API',
-              icon: const Icon(Icons.settings_ethernet_rounded),
-            ),
-          ],
         ),
         body: SafeArea(
           child: Center(
@@ -301,40 +291,5 @@ class _SessionScreenState extends State<_SessionScreen> {
         ),
       ),
     );
-  }
-
-  Future<void> _editServer() async {
-    BuckMeSound.tap.play();
-    var address = _server.text;
-    final selected = await showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Endereço da API'),
-        content: TextFormField(
-          initialValue: address,
-          onChanged: (value) => address = value,
-          decoration: const InputDecoration(
-            hintText: 'http://192.168.1.70:8089',
-            labelText: 'URL na rede local',
-          ),
-          keyboardType: TextInputType.url,
-          autocorrect: false,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, address.trim()),
-            child: const Text('Salvar'),
-          ),
-        ],
-      ),
-    );
-    if (mounted && selected != null) {
-      _server.text = selected;
-      setState(() => _error = null);
-    }
   }
 }
